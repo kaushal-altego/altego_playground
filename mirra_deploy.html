@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPI in Action — Through Mirra's Life</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8f7ff;color:#1a1a2e;overflow-x:hidden}
+#pb{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#534AB7,#1D9E75);z-index:100;width:0%;transition:width .1s}
+#sh{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(248,247,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(83,74,183,.15);padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
+#age-lbl{font-size:13px;color:#534AB7;font-weight:600}
+#blk-lbl{font-size:11px;background:#EEEDFE;color:#534AB7;padding:3px 10px;border-radius:20px;font-weight:500}
+#hero{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 40px;background:linear-gradient(160deg,#EEEDFE 0%,#E1F5EE 100%)}
+#hero h1{font-size:clamp(26px,4vw,48px);font-weight:700;color:#26215C;line-height:1.15;margin-bottom:14px}
+#hero h1 span{color:#534AB7}
+#hero p{font-size:clamp(14px,2vw,17px);color:#5F5E5A;max-width:520px;line-height:1.7;margin-bottom:28px}
+.htags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:36px}
+.htag{font-size:11px;padding:4px 12px;border-radius:20px;font-weight:500}
+.scue{display:flex;flex-direction:column;align-items:center;gap:6px;color:#888;font-size:11px}
+.adn{width:16px;height:16px;border-right:2px solid #888;border-bottom:2px solid #888;transform:rotate(45deg);animation:bnc 1.5s infinite}
+@keyframes bnc{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(5px)}}
+#tl{position:relative;padding:60px 16px 80px;max-width:1020px;margin:0 auto}
+.tl-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#CECBF6,#9FE1CB);transform:translateX(-50%);z-index:0}
+.ms{position:relative;display:flex;align-items:stretch;margin-bottom:52px;z-index:1}
+.ms-l,.ms-r{flex:1;min-width:0}
+.ms-l{padding-right:10px}
+.ms-r{padding-left:10px}
+.ms-ctr{width:72px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:10px;position:relative;z-index:2}
+.abub{width:52px;height:52px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.abub .an{font-size:15px;font-weight:700;color:#fff;line-height:1}
+.abub .al{font-size:8px;text-transform:uppercase;letter-spacing:.4px;color:rgba(255,255,255,.75)}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.06);padding:20px;opacity:0;transition:opacity .5s,transform .5s;height:100%;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 5px 24px rgba(0,0,0,.11);transform:translateY(-2px)!important}
+.ms-l .card{transform:translateX(-22px)}
+.ms-r .card{transform:translateX(22px)}
+.card.vis{opacity:1;transform:translateX(0)!important}
+.card.vis:hover{transform:translateY(-2px)!important}
+.ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px;flex-shrink:0}
+.ccat{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.card h3{font-size:14px;font-weight:700;margin-bottom:7px;line-height:1.3}
+.card p{font-size:12px;line-height:1.6;color:#555;flex:1}
+.ctag{display:inline-block;font-size:9px;padding:2px 8px;border-radius:20px;margin-top:10px;font-weight:600}
+.rbadge{display:inline-flex;align-items:center;gap:3px;font-size:9px;padding:2px 7px;border-radius:12px;margin-top:6px;margin-right:3px;background:#f0eefc;color:#534AB7;font-weight:500}
+.rbadge::before{content:'↻';font-size:8px}
+.phone-card{align-items:center;justify-content:center;background:linear-gradient(135deg,#f2f0fd 0%,#eaf4f0 100%);padding:20px 16px;min-height:290px}
+.phone{width:146px;height:272px;background:#111827;border-radius:24px;padding:3px;box-shadow:0 6px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.08);flex-shrink:0}
+.phone-inner{background:#fff;border-radius:21px;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.notch{width:48px;height:9px;background:#111827;border-radius:0 0 8px 8px;margin:0 auto;flex-shrink:0}
+.sbar{display:flex;justify-content:space-between;padding:2px 8px;font-size:7px;color:#555;flex-shrink:0}
+.scr{flex:1;overflow:hidden;display:flex;flex-direction:column;font-size:9px}
+.sh2{padding:7px 8px;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.sh2 .si{font-size:11px}.sh2 .st{font-size:10px;font-weight:700;color:#fff}
+.sb{flex:1;padding:7px 8px;overflow:hidden;color:#1a1a2e}
+.id-crd{background:linear-gradient(135deg,#534AB7,#3C3489);border-radius:8px;padding:7px;color:#fff;margin-bottom:5px}
+.id-ph{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.3);margin:0 auto 3px;border:1.5px solid rgba(255,255,255,.5)}
+.id-nm{text-align:center;font-size:9px;font-weight:700;margin-bottom:5px}
+.id-row{display:flex;justify-content:space-between;font-size:7.5px;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.id-row:last-child{border:none}
+.id-lbl{opacity:.7}
+.id-vfy{background:rgba(255,255,255,.2);border-radius:4px;text-align:center;font-size:7.5px;padding:2px;margin-top:3px}
+.qrbox{width:38px;height:38px;background:#fff;border-radius:4px;margin:4px auto;border:1px solid #e0e0e0;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;padding:3px}
+.qpx{border-radius:1px}
+.drow{display:flex;align-items:center;gap:5px;padding:4px 0;border-bottom:1px solid #f0f0f0}
+.dic{width:19px;height:19px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.dck{margin-left:auto;color:#0F6E56;font-size:9px;font-weight:700}
+.p-to{background:#f5f5f5;border-radius:5px;padding:4px 6px;display:flex;align-items:center;gap:4px;margin-bottom:5px}
+.p-av{width:18px;height:18px;border-radius:50%;background:#534AB7;color:#fff;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;flex-shrink:0}
+.p-amt{text-align:center;font-size:22px;font-weight:700;padding:6px 0 2px}
+.p-sub{text-align:center;font-size:7.5px;color:#888;margin-bottom:6px}
+.p-btn{background:#534AB7;color:#fff;border-radius:7px;padding:6px;text-align:center;font-size:8.5px;font-weight:700}
+.map-a{background:#dce8d8;border-radius:5px;height:56px;position:relative;overflow:hidden;margin-bottom:5px}
+.mrd{position:absolute;background:rgba(255,255,255,.7)}
+.mpin{position:absolute;width:7px;height:7px;border-radius:50%}
+.ropt{display:flex;align-items:center;gap:4px;padding:3px 0;border-bottom:1px solid #f5f5f5}
+.rico{width:22px;height:13px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.hcrd{background:linear-gradient(135deg,#FAECE7,#fff5f2);border-radius:6px;padding:6px;margin-bottom:5px}
+.hval{font-size:18px;font-weight:700;color:#993C1D}
+.hrw{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid #f5f5f5}
+.htog{width:26px;height:13px;background:#0F6E56;border-radius:7px;position:relative;flex-shrink:0}
+.htog-d{position:absolute;right:2px;top:1.5px;width:10px;height:10px;background:#fff;border-radius:50%}
+.kycc{width:50px;height:50px;border-radius:50%;background:#E6F1FB;border:3px solid #185FA5;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sring{width:56px;height:56px;border-radius:50%;border:4px solid #0F6E56;margin:3px auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.snum{font-size:16px;font-weight:700;color:#0F6E56}
+.lopt{display:flex;justify-content:space-between;align-items:center;background:#f7f7f7;border-radius:5px;padding:4px 6px;margin-bottom:3px}
+.lbtn{background:#854F0B;color:#fff;border-radius:4px;padding:2px 6px;font-size:7.5px}
+.sstat{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px}
+.ss{background:#E6F1FB;border-radius:5px;padding:4px;text-align:center}
+.ssn{font-size:13px;font-weight:700;color:#185FA5}
+.orow{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid #f5f5f5}
+.wbig{text-align:center;padding:4px 0 3px}
+.wtmp{font-size:28px;font-weight:700;color:#1a1a2e}
+.wdsc{font-size:7.5px;color:#888}
+.rbar{background:#E6F1FB;border-radius:3px;height:4px;margin:4px 0}
+.rfil{background:#185FA5;border-radius:3px;height:4px}
+.adv{background:#FAEEDA;border-radius:5px;padding:5px;font-size:7.5px;color:#854F0B}
+.bamt{text-align:center;padding:5px 0 3px}
+.bbig{font-size:22px;font-weight:700;color:#3B6D11}
+.brow{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #f5f5f5}
+.bchk{color:#3B6D11;font-weight:700}
+.pbal{text-align:center;padding:5px 0 3px}
+.pbig{font-size:18px;font-weight:700;color:#534AB7}
+.pwbtn{background:#534AB7;color:#fff;border-radius:7px;padding:5px;text-align:center;font-size:8.5px;font-weight:700;margin-bottom:4px}
+.cp .abub{background:#534AB7}.cp .ccat{color:#534AB7}.cp .ctag,.cp .ico{background:#EEEDFE}.cp .ctag{color:#534AB7}
+.ct .abub{background:#0F6E56}.ct .ccat{color:#0F6E56}.ct .ctag,.ct .ico{background:#E1F5EE}.ct .ctag{color:#0F6E56}
+.ca .abub{background:#854F0B}.ca .ccat{color:#854F0B}.ca .ctag,.ca .ico{background:#FAEEDA}.ca .ctag{color:#854F0B}
+.cb .abub{background:#185FA5}.cb .ccat{color:#185FA5}.cb .ctag,.cb .ico{background:#E6F1FB}.cb .ctag{color:#185FA5}
+.cc .abub{background:#993C1D}.cc .ccat{color:#993C1D}.cc .ctag,.cc .ico{background:#FAECE7}.cc .ctag{color:#993C1D}
+.cg .abub{background:#3B6D11}.cg .ccat{color:#3B6D11}.cg .ctag,.cg .ico{background:#EAF3DE}.cg .ctag{color:#3B6D11}
+#summ{background:#26215C;color:#fff;padding:40px 24px;text-align:center}
+#summ h2{font-size:18px;font-weight:600;margin-bottom:20px;opacity:.9}
+.sr{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.st{background:rgba(255,255,255,.1);border-radius:12px;padding:14px 24px}
+.st .sn{font-size:28px;font-weight:700;color:#9FE1CB}
+.st .sl{font-size:11px;opacity:.7;margin-top:2px}
+#cta{text-align:center;padding:50px 24px 70px;background:linear-gradient(160deg,#E1F5EE,#EEEDFE)}
+#cta h2{font-size:20px;font-weight:700;color:#26215C;margin-bottom:8px}
+#cta p{color:#5F5E5A;font-size:13px;margin-bottom:20px}
+#cta a{display:inline-block;background:#534AB7;color:#fff;padding:10px 24px;border-radius:10px;text-decoration:none;font-weight:600;font-size:13px}
+@media(max-width:640px){
+  .tl-line{left:26px}
+  .ms{flex-wrap:wrap;padding-left:52px}
+  .ms-ctr{position:absolute;left:0;top:0;width:52px}
+  .ms-l,.ms-r{width:100%;flex:none;padding:0;margin-bottom:8px}
+  .ms-l{order:1}.ms-ctr{order:0}.ms-r{order:2}
+}
+</style>
+</head>
+<body>
+
+<div id="pb"></div>
+<header id="sh">
+  <div id="age-lbl">Mirra's life journey through DPI</div>
+  <div id="blk-lbl">0 building blocks</div>
+</header>
+
+<section id="hero">
+  <h1>DPI in Action<br><span>Through Mirra's Life</span></h1>
+  <p>Explore how modular, interoperable Digital Public Infrastructure building blocks support a citizen from birth — across education, payments, health, commerce, and beyond.</p>
+  <div class="htags">
+    <span class="htag" style="background:#EEEDFE;color:#534AB7">Digital Identity</span>
+    <span class="htag" style="background:#E1F5EE;color:#0F6E56">Education</span>
+    <span class="htag" style="background:#FAEEDA;color:#854F0B">Finance</span>
+    <span class="htag" style="background:#E6F1FB;color:#185FA5">Mobility & Commerce</span>
+    <span class="htag" style="background:#FAECE7;color:#993C1D">Health</span>
+    <span class="htag" style="background:#EAF3DE;color:#3B6D11">Climate & Benefits</span>
+  </div>
+  <div class="scue"><span>Scroll to begin</span><div class="adn"></div></div>
+</section>
+
+<div id="tl"><div class="tl-line"></div></div>
+
+<section id="summ">
+  <h2>Mirra's journey, powered by DPI</h2>
+  <div class="sr">
+    <div class="st"><div class="sn">12</div><div class="sl">Life milestones</div></div>
+    <div class="st"><div class="sn">6</div><div class="sl">DPI categories</div></div>
+    <div class="st"><div class="sn">45+</div><div class="sl">Years of impact</div></div>
+    <div class="st"><div class="sn">1</div><div class="sl">Digital ID, reused everywhere</div></div>
+  </div>
+</section>
+
+<section id="cta">
+  <h2>Built on open, interoperable infrastructure</h2>
+  <p>Each building block is modular — designed once, reused across sectors, at population scale.</p>
+  <a href="https://cdpi.dev" target="_blank">Learn more at CDPI →</a>
+</section>
+
+<script>
+function qr(){
+  const p=[1,1,0,1,1,0,1,0,1,1,1,0,1,0,1,0,1,1,0,1,0,0,1,1,1];
+  return p.map(v=>`<div class="qpx" style="background:${v?'#1a1a2e':'transparent'}"></div>`).join('');
+}
+
+const screens=[
+  `<div class="sh2" style="background:#534AB7"><span class="si">🪪</span><span class="st">DigiID</span></div>
+  <div class="sb">
+    <div class="id-crd">
+      <div class="id-ph"></div>
+      <div class="id-nm">Mirra Sharma</div>
+      <div class="id-row"><span class="id-lbl">ID No.</span><span>DL-2024-00142</span></div>
+      <div class="id-row"><span class="id-lbl">DOB</span><span>01 Jan 2024</span></div>
+      <div class="id-row"><span class="id-lbl">Gender</span><span>Female</span></div>
+      <div class="id-row"><span class="id-lbl">Address</span><span>Rampur, UP</span></div>
+      <div class="id-vfy">✓ Government Verified</div>
+    </div>
+    <div style="font-size:7.5px;color:#999;text-align:center;margin-top:4px">Biometrics enrolled · Auto-updated</div>
+  </div>`,
+
+  `<div class="sh2" style="background:#0F6E56"><span class="si">📚</span><span class="st">EduNet</span></div>
+  <div class="sb">
+    <div style="background:#E6F1FB;border-radius:6px;padding:6px;margin-bottom:5px">
+      <div style="font-size:8.5px;font-weight:700;color:#185FA5;margin-bottom:2px">Class 2 · Maths</div>
+      <div style="font-size:7.5px;color:#555;margin-bottom:3px">Chapter 3: Fractions</div>
+      <div class="qrbox">${qr()}</div>
+      <div style="font-size:7.5px;color:#0F6E56;text-align:center">Scan to access offline</div>
+    </div>
+    <div style="font-size:7.5px;color:#777;margin-bottom:3px;font-weight:600">Downloaded lessons</div>
+    <div style="background:#f5f5f5;border-radius:4px;padding:3px 6px;font-size:7.5px;margin-bottom:2px;display:flex;justify-content:space-between"><span>📹 Addition & Subtraction</span><span style="color:#0F6E56">✓</span></div>
+    <div style="background:#f5f5f5;border-radius:4px;padding:3px 6px;font-size:7.5px;display:flex;justify-content:space-between"><span>📹 Fun with Numbers</span><span style="color:#0F6E56">✓</span></div>
+  </div>`,
+
+  `<div class="sh2" style="background:#534AB7"><span class="si">📋</span><span class="st">DigiLocker</span></div>
+  <div class="sb">
+    <div style="font-size:7.5px;color:#888;margin-bottom:5px">My Documents · 4 verified</div>
+    <div class="drow"><div class="dic" style="background:#EEEDFE">🎓</div><div><div style="font-size:8.5px;font-weight:600">Class 10 Certificate</div><div style="font-size:7px;color:#888">CBSE · 2040</div></div><span class="dck">✓</span></div>
+    <div class="drow"><div class="dic" style="background:#E6F1FB">🚗</div><div><div style="font-size:8.5px;font-weight:600">Driving License</div><div style="font-size:7px;color:#888">UP-2040 · Valid</div></div><span class="dck">✓</span></div>
+    <div class="drow"><div class="dic" style="background:#FAEEDA">📄</div><div><div style="font-size:8.5px;font-weight:600">Tax ID (PAN)</div><div style="font-size:7px;color:#888">ABCDE1234F</div></div><span class="dck">✓</span></div>
+    <div class="drow"><div class="dic" style="background:#EAF3DE">🏢</div><div><div style="font-size:8.5px;font-weight:600">Business ID (MSME)</div><div style="font-size:7px;color:#888">UP-MSME-441</div></div><span class="dck">✓</span></div>
+    <div style="background:#EEEDFE;border-radius:5px;padding:3px;text-align:center;font-size:7.5px;color:#534AB7;margin-top:5px">Share via e-Locker consent →</div>
+  </div>`,
+
+  `<div class="sh2" style="background:#854F0B"><span class="si">💳</span><span class="st">UPI Pay</span></div>
+  <div class="sb">
+    <div class="p-to"><div class="p-av">RS</div><div><div style="font-size:8.5px;font-weight:600">Ramesh General Store</div><div style="font-size:7px;color:#888">ramesh@upi</div></div></div>
+    <div class="p-amt">₹ 450</div>
+    <div class="p-sub">Grocery shopping</div>
+    <div style="display:flex;justify-content:space-between;font-size:7.5px;background:#f5f5f5;border-radius:5px;padding:4px 6px;margin-bottom:7px"><span style="color:#888">Balance</span><span style="font-weight:600">₹ 3,240</span></div>
+    <div class="p-btn">Pay with Fingerprint 🔒</div>
+    <div style="text-align:center;font-size:7px;color:#aaa;margin-top:5px">NPCI · End-to-end encrypted</div>
+  </div>`,
+
+  `<div class="sh2" style="background:#185FA5"><span class="si">🚖</span><span class="st">OpenRide</span></div>
+  <div class="sb">
+    <div style="font-size:7.5px;color:#888;margin-bottom:3px">Where to?</div>
+    <div style="background:#EEF3FF;border-radius:5px;padding:3px 6px;font-size:8.5px;margin-bottom:4px;color:#185FA5;font-weight:600">District Market, Agra</div>
+    <div class="map-a">
+      <div class="mrd" style="width:2px;height:100%;left:50%;top:0"></div>
+      <div class="mrd" style="width:100%;height:2px;top:42%;left:0"></div>
+      <div class="mrd" style="width:2px;height:60%;left:28%;top:0"></div>
+      <div class="mpin" style="left:44%;top:28%;background:#E24B4A"></div>
+      <div class="mpin" style="left:53%;top:52%;background:#534AB7"></div>
+    </div>
+    <div class="ropt"><div class="rico" style="background:#FAEEDA">🚕</div><div style="flex:1;font-size:8.5px;font-weight:600">Auto · 2 min away</div><div style="font-size:8.5px;color:#185FA5;font-weight:700">₹38</div></div>
+    <div class="ropt"><div class="rico" style="background:#E6F1FB">🚗</div><div style="flex:1;font-size:8.5px;font-weight:600">Cab · 4 min away</div><div style="font-size:8.5px;color:#185FA5;font-weight:700">₹65</div></div>
+    <div style="background:#185FA5;color:#fff;border-radius:6px;padding:5px;text-align:center;font-size:8.5px;font-weight:700;margin-top:5px">Confirm Booking</div>
+  </div>`,
+
+  `<div class="sh2" style="background:#993C1D"><span class="si">🏥</span><span class="st">HealthID</span></div>
+  <div class="sb">
+    <div class="hcrd">
+      <div style="font-size:7.5px;color:#993C1D;margin-bottom:1px;font-weight:600">Blood Pressure</div>
+      <div class="hval">120/80</div>
+      <div style="font-size:7px;color:#0F6E56;font-weight:600">Normal range ✓</div>
+    </div>
+    <div class="hrw"><span>Blood Type</span><span style="font-weight:700">O+</span></div>
+    <div class="hrw"><span>Last Visit</span><span>21 Mar 2045</span></div>
+    <div class="hrw"><span>Dr. Priya Mehta</span><span style="color:#993C1D;font-size:7.5px">Cardiologist</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0">
+      <span style="font-size:8px">Share with new doctor</span>
+      <div class="htog"><div class="htog-d"></div></div>
+    </div>
+    <div style="background:#FAECE7;border-radius:5px;padding:3px;text-align:center;font-size:7.5px;color:#993C1D">Tele-consult in Hindi →</div>
+  </div>`,
+
+  `<div class="sh2" style="background:#185FA5"><span class="si">🏦</span><span class="st">BankEasy · eKYC</span></div>
+  <div class="sb">
+    <div class="kycc">😊</div>
+    <div style="text-align:center;color:#185FA5;font-size:8px;font-weight:700;margin-bottom:6px">Video KYC — Verified ✓</div>
+    <div style="background:#E6F1FB;border-radius:6px;padding:5px;text-align:center;margin-bottom:5px">
+      <div style="font-size:7.5px;color:#888;margin-bottom:2px">Your new account</div>
+      <div style="font-size:14px;font-weight:700;color:#185FA5">•••• •••• 4521</div>
+      <div style="font-size:7.5px;color:#555;margin-top:1px">Savings Account · Active</div>
+    </div>
+    <div style="background:#f5f5f5;border-radius:5px;padding:4px 6px;font-size:7.5px;display:flex;justify-content:space-between"><span style="color:#888">Opening Balance</span><span style="font-weight:600;color:#185FA5">₹500</span></div>
+    <div style="text-align:center;font-size:7px;color:#aaa;margin-top:4px">No branch visit needed</div>
+  </div>`,
+
+  `<div class="sh2" style="background:#854F0B"><span class="si">📈</span><span class="st">OpenCredit</span></div>
+  <div class="sb">
+    <div class="sring"><div class="snum">742</div><div style="font-size:7px;color:#0F6E56;font-weight:600">Good</div></div>
+    <div style="font-size:7.5px;color:#888;text-align:center;margin-bottom:7px">Your credit score</div>
+    <div style="font-size:8px;font-weight:700;color:#444;margin-bottom:4px">Pre-approved offers</div>
+    <div class="lopt"><div><div style="font-size:9px;font-weight:700">₹ 50,000</div><div style="font-size:7px;color:#888">@ 11.5% · 24 months</div></div><div class="lbtn">Apply</div></div>
+    <div class="lopt"><div><div style="font-size:9px;font-weight:700">₹ 1,00,000</div><div style="font-size:7px;color:#888">@ 12% · 36 months</div></div><div class="lbtn">Apply</div></div>
+    <div style="font-size:7px;color:#aaa;text-align:center;margin-top:5px">Open Banking · Instant disbursal</div>
+  </div>`,
+
+  `<div class="sh2" style="background:#185FA5"><span class="si">🛒</span><span class="st">ONDC Seller</span></div>
+  <div class="sb">
+    <div style="font-size:9px;font-weight:700;margin-bottom:5px">Mirra's Organics 🌿</div>
+    <div class="sstat">
+      <div class="ss"><div class="ssn">14</div><div style="font-size:7px;color:#888">Orders today</div></div>
+      <div class="ss"><div class="ssn" style="font-size:12px">₹3.4k</div><div style="font-size:7px;color:#888">Revenue</div></div>
+    </div>
+    <div style="font-size:7.5px;font-weight:700;color:#444;margin-bottom:3px">Recent orders</div>
+    <div class="orow"><span style="font-size:7.5px">Organic Rice 5kg</span><span style="background:#EAF3DE;color:#3B6D11;border-radius:3px;padding:1px 5px;font-size:7px">Packed</span></div>
+    <div class="orow"><span style="font-size:7.5px">Wheat Flour 2kg</span><span style="background:#E6F1FB;color:#185FA5;border-radius:3px;padding:1px 5px;font-size:7px">Shipped</span></div>
+    <div class="orow" style="border:none"><span style="font-size:7.5px">Turmeric Powder</span><span style="background:#FAEEDA;color:#854F0B;border-radius:3px;padding:1px 5px;font-size:7px">New</span></div>
+  </div>`,
+
+  `<div class="sh2" style="background:#3B6D11"><span class="si">🌱</span><span class="st">AgriWatch</span></div>
+  <div class="sb">
+    <div class="wbig"><div class="wtmp">28°C</div><div class="wdsc">Partly cloudy · Rampur, UP</div></div>
+    <div style="display:flex;justify-content:space-between;font-size:7.5px;color:#888;margin:5px 0 2px"><span>Rain probability (3 days)</span><span style="color:#185FA5;font-weight:700">62%</span></div>
+    <div class="rbar"><div class="rfil" style="width:62%"></div></div>
+    <div class="adv" style="margin-top:5px">
+      <div style="font-size:8px;font-weight:700;margin-bottom:2px">Crop Advisory</div>
+      <div>Hold irrigation — rain expected Wed</div>
+      <div style="margin-top:1px">Harvest wheat before Friday</div>
+    </div>
+    <div style="font-size:7px;color:#aaa;text-align:center;margin-top:5px">Open Climate Platform · Live data</div>
+  </div>`,
+
+  `<div class="sh2" style="background:#3B6D11"><span class="si">🛡️</span><span class="st">GovBenefits</span></div>
+  <div class="sb">
+    <div style="background:#EAF3DE;border-radius:5px;padding:4px;text-align:center;font-size:8px;color:#3B6D11;font-weight:700;margin-bottom:4px">Flood Relief · Disbursed</div>
+    <div class="bamt"><div class="bbig">₹ 5,000</div><div style="font-size:7.5px;color:#888;margin-top:1px">Transferred to ••••4521</div></div>
+    <div class="brow"><span>Crop Insurance</span><span class="bchk">Approved ✓</span></div>
+    <div class="brow"><span>PM Relief Fund</span><span class="bchk">Credited ✓</span></div>
+    <div class="brow"><span>Food Subsidy</span><span class="bchk">Active ✓</span></div>
+    <div style="background:#EAF3DE;border-radius:5px;padding:3px;text-align:center;font-size:7.5px;color:#3B6D11;margin-top:5px">Verified via Aadhaar consent</div>
+  </div>`,
+
+  `<div class="sh2" style="background:#534AB7"><span class="si">💰</span><span class="st">PensionWallet</span></div>
+  <div class="sb">
+    <div class="pbal">
+      <div style="font-size:7.5px;color:#888;margin-bottom:2px">Your pension balance</div>
+      <div class="pbig">₹ 4,82,340</div>
+      <div style="font-size:7.5px;color:#888;margin-top:1px">National Pension Scheme</div>
+    </div>
+    <div class="pwbtn" style="margin-top:6px">Withdraw Funds →</div>
+    <div style="display:flex;justify-content:space-between;background:#EEEDFE;border-radius:5px;padding:4px 6px;font-size:8px;margin-top:4px"><span>Monthly pension</span><span style="font-weight:700;color:#534AB7">₹ 8,500</span></div>
+    <div style="display:flex;justify-content:space-between;background:#f5f5f5;border-radius:5px;padding:4px 6px;font-size:8px;margin-top:3px"><span style="color:#888">Next credit</span><span style="font-weight:600">1 May 2069</span></div>
+  </div>`,
+];
+
+const data=[
+  {age:0,cl:'cp',cat:'Digital Identity',icon:'🪪',title:'Digital ID at birth',desc:'Mirra receives her digital ID with basic fields — name, gender, address — automatically registering her with government systems to receive entitled benefits. Biometrics are updated periodically.',tag:'Digital Identity Layer',reuses:[]},
+  {age:5,cl:'ct',cat:'Education & Skilling',icon:'📚',title:'World-class education, anywhere',desc:'Regardless of whether she can afford private school, Mirra accesses quality education in her remote village by scanning QR codes in her textbook to stream offline content from teachers nationwide.',tag:'Open Network for Education',reuses:['Digital ID']},
+  {age:16,cl:'cp',cat:'Verifiable Credentials',icon:'📋',title:'A wallet of trusted certificates',desc:'School certificates, driver\'s license, tax ID, business ID — all stored in digitally signed, machine-readable formats via an e-wallet, or shared with her consent through a secure e-locker.',tag:'Credential Layer',reuses:['Digital ID']},
+  {age:18,cl:'ca',cat:'Payments',icon:'💳',title:'Secure payments at her fingertips',desc:'Mirra transacts seamlessly — using biometrics, feature phone, or smartphone — for P2P transfers, merchant payments, bills, and recurring subscriptions through an interoperable payment system.',tag:'Interoperable Payments',reuses:['Digital ID','Credentials']},
+  {age:20,cl:'cb',cat:'Mobility & Commerce',icon:'🚖',title:'Services without middlemen',desc:'Through open discovery and fulfilment networks, Mirra accesses transport, shopping, and daily services directly — without engaging intermediaries — at the tip of her fingers.',tag:'Open Network for Mobility',reuses:['Digital ID','Payments']},
+  {age:21,cl:'cc',cat:'Digital Health',icon:'🏥',title:'Continuous, connected healthcare',desc:'Every health checkup is documented. With her consent, any provider can fetch her records for continuity of treatment. Telemedicine is also available in her local language.',tag:'Health Data Exchange',reuses:['Digital ID','Credentials']},
+  {age:22,cl:'cb',cat:'Financial Inclusion',icon:'🏦',title:'Banking from home',desc:'Mirra integrates into formal finance — opening a bank account from home through eKYC and video KYC features built on her digital ID. No branch visit, no paper forms.',tag:'Financial Inclusion Layer',reuses:['Digital ID','Credentials','Payments']},
+  {age:30,cl:'ca',cat:'Credit & Lending',icon:'📈',title:'Small loans, big impact',desc:'Leveraging Open Banking for data sharing and payments, small-ticket credit becomes accessible. Lower risk and costs help Mirra launch her business and contribute to the local economy.',tag:'Open Credit Network',reuses:['Digital ID','Payments','Banking']},
+  {age:32,cl:'cb',cat:'Digital Commerce',icon:'🛒',title:'Selling directly across India',desc:'Using open discovery and fulfilment networks, Mirra lists her business without middlemen — directly transacting with customers across the country in a secure, transparent way.',tag:'Open Network for Commerce',reuses:['Digital ID','Payments','Credentials']},
+  {age:35,cl:'cg',cat:'Climate Resilience',icon:'🌱',title:'Data-driven farming decisions',desc:'Mirra accesses real-time weather data and crop advisories through open climate platforms — making informed decisions for her agri-business and building resilience to climate shocks.',tag:'Open Climate Platform',reuses:['Digital ID']},
+  {age:45,cl:'cg',cat:'Government Benefits',icon:'🛡️',title:'Relief reaches her during disaster',desc:'During a crisis, insurance and government assistance reach Mirra instantly through verified, consent-based data sharing and payment mechanisms — no physical queues or paperwork.',tag:'G2P Benefits Layer',reuses:['Digital ID','Payments','Credentials']},
+  {age:45,cl:'ca',cat:'Open Finance',icon:'💰',title:'Pension access in old age',desc:'In her later years, Mirra accesses her pension funds directly through her mobile phone, riding the rails of Open Finance — independent, dignified, and without intermediaries.',tag:'Open Finance Layer',reuses:['Digital ID','Payments','Banking']},
+];
+
+const tl=document.getElementById('tl');
+let activated=0;
+
+data.forEach((m,i)=>{
+  const isOdd=i%2===0;
+  const rbs=m.reuses.map(r=>`<span class="rbadge">${r}</span>`).join('');
+  const desc=`<div class="card" data-card>
+    <div class="ico">${m.icon}</div>
+    <div class="ccat">${m.cat}</div>
+    <h3>${m.title}</h3>
+    <p>${m.desc}</p>
+    <span class="ctag">${m.tag}</span>
+    ${rbs?`<div style="margin-top:7px">${rbs}</div>`:''}
+  </div>`;
+  const mock=`<div class="card phone-card" data-card>
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="notch"></div>
+        <div class="sbar"><span>9:41</span><span>▌▌▌ 100%</span></div>
+        <div class="scr">${screens[i]}</div>
+      </div>
+    </div>
+  </div>`;
+  const el=document.createElement('div');
+  el.className=`ms ${m.cl}`;
+  el.dataset.age=m.age;
+  el.innerHTML=`
+    <div class="ms-l">${isOdd?desc:mock}</div>
+    <div class="ms-ctr"><div class="abub"><span class="an">${m.age}</span><span class="al">yrs</span></div></div>
+    <div class="ms-r">${isOdd?mock:desc}</div>`;
+  tl.appendChild(el);
+});
+
+const cardObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      activated=Math.min(activated+1,data.length*2);
+      const u=Math.floor(activated/2);
+      document.getElementById('blk-lbl').textContent=`${u} building block${u!==1?'s':''} activated`;
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('[data-card]').forEach(c=>cardObs.observe(c));
+
+const ageObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) document.getElementById('age-lbl').textContent=`Mirra is ${e.target.dataset.age} years old`;
+  });
+},{threshold:.5});
+document.querySelectorAll('.ms').forEach(m=>ageObs.observe(m));
+
+window.addEventListener('scroll',()=>{
+  const {scrollTop,scrollHeight,clientHeight}=document.documentElement;
+  document.getElementById('pb').style.width=(scrollTop/(scrollHeight-clientHeight)*100)+'%';
+  if(scrollTop<200) document.getElementById('age-lbl').textContent="Mirra's life journey through DPI";
+});
+</script>
+</body>
+</html>
